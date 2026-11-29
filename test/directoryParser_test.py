@@ -24,7 +24,8 @@ class DirectoryParserTest(unittest.TestCase):
         cases = [
             ("test/testdata/directoryParserTestdata_kapoAR.html", 9),
             ("test/testdata/directoryParserTestdata_HerisauCh.html", 243),
-            ("test/testdata/ar_kant_verwaltung.html", 10)
+            ("test/testdata/ar_kant_verwaltung.html", 10),
+            ("test/testdata/svp_ar_ch.html", 77)
         ]
         for filename, expected in cases:
             testdata = self._read_testdata(filename)
@@ -36,6 +37,7 @@ class DirectoryParserTest(unittest.TestCase):
             ("test/testdata/directoryParserTestdata_kapoAR.html", "Unfall zwischen Auto und Roller", "06.11.2026"),
             ("test/testdata/directoryParserTestdata_HerisauCh.html", "Ja zu Bahnhof-Vorlagen sorgt für Erleichterung", "27.09.2020"),
             ("test/testdata/ar_kant_verwaltung.html", f"Kantonales Tiefbauamt erhält ersten vollelektrischen Lieferwagen", "24.11.2026"),
+            ("test/testdata/svp_ar_ch.html", "SVP AR setzt auf bürgerliche Zusammenarbeit", "28.11.2026")
         ]
         for filename, exp_title, exp_published in cases:
             testdata = self._read_testdata(filename)
@@ -49,6 +51,7 @@ class DirectoryParserTest(unittest.TestCase):
             ("test/testdata/directoryParserTestdata_kapoAR.html", 3, "2026-11-03"),
             ("test/testdata/directoryParserTestdata_HerisauCh.html", 7, "2026-11-03"),  # Bauplanauflage gefiltert
             ("test/testdata/ar_kant_verwaltung.html", 2, "2026-11-23"),
+            ("test/testdata/svp_ar_ch.html", 1, "2026-11-23")
         ]
         for filename, exp_count, filterdatestr in cases:
             testdata = self._read_testdata(filename)
@@ -70,5 +73,6 @@ class DirectoryParserTest(unittest.TestCase):
     def test_download(self):
         # self.downloadTestData("https://www.herisau.ch/aktuellesinformationen")
         # self.downloadTestData("https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/", "ar_kant_verwaltung.html")
+        self.downloadTestData("https://www.svp-ar.ch/medienmitteilung/", "svp_ar_ch.html")
         pass
 
