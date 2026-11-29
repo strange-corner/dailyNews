@@ -81,7 +81,7 @@ class HerisauArticleDirectoryParser(BaseArticleDirectoryParser):
                                 continue
                             title_url = _pick(ent, ["name"])
                             (title, article_url) = _trenne_url_und_text(title_url)
-                            if not title.startswith("Bauplanauflage"):
+                            if not title.startswith("Bauplanauflage") and not title.startswith("Handänderungen"):
                                 published_text = _pick(ent,["datum",])
                                 if article_url:
                                     articles.append({

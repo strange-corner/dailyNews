@@ -23,7 +23,7 @@ class DirectoryParserTest(unittest.TestCase):
     def test_article_count_parametrized(self):
         cases = [
             ("test/testdata/directoryParserTestdata_kapoAR.html", 9),
-            ("test/testdata/directoryParserTestdata_HerisauCh.html", 244),
+            ("test/testdata/directoryParserTestdata_HerisauCh.html", 243),
             ("test/testdata/ar_kant_verwaltung.html", 10)
         ]
         for filename, expected in cases:
