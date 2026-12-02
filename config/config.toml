@@ -5,7 +5,7 @@ quelle = "Kapo SG"
 
 [[Feeds.rss]]
 url = "https://www.stadt.sg.ch/home/_jcr_content/NewsPar.RssFeed.qualident__item0.rdf"
-quelle = "Kanton SG"
+quelle = "Stadt St.Gallen"
 
 [[Feeds.rss]]
 url = "https://www.stadt.sg.ch/home/verwaltung-politik/direktionen/soziales-sicherheit/stadtpolizei/_jcr_content/NewsPar.RssFeed.qualident__item0.rdf"
