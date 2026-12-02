@@ -10,12 +10,22 @@ class BaseArticleDirectoryParser(ABC):
         """Return a list of article references parsed from the given soup."""
         raise NotImplementedError
 
+    @classmethod
+    @abstractmethod
+    def match(cls, soup: BeautifulSoup) -> bool:
+        """Return True if this parser can handle the given soup."""
+        raise NotImplementedError
+
     def parse(self, soup: BeautifulSoup) -> list[dict]:
         return self._get_list_of_articles_from_soup(soup)
 
 
 class NewsDivArticleDirectoryParser(BaseArticleDirectoryParser):
     """Concrete parser that expects a structure with 'div.news' containing headers."""
+
+    @classmethod
+    def match(cls, soup: BeautifulSoup) -> bool:
+        return bool(soup.select_one("div.news"))
 
     def _get_list_of_articles_from_soup(self, soup: BeautifulSoup) -> list[dict]:
         news = soup.select_one("div.news")
@@ -47,6 +57,14 @@ class NewsDivArticleDirectoryParser(BaseArticleDirectoryParser):
 
 class HerisauArticleDirectoryParser(BaseArticleDirectoryParser):
     """Parser für die Seite 'Aktuelles Informationen' von herisau.ch (i-CMS Datatable)."""
+
+    @classmethod
+    def match(cls, soup: BeautifulSoup) -> bool:
+        if soup.select_one("table.icms-dt") or soup.select_one("td.icms-datatable-col-datum"):
+            return True
+        title_tag = soup.find("title")
+        site_title = title_tag.get_text(strip=True) if title_tag else ""
+        return "Herisau" in site_title or "Aktuelle" in site_title or "Aktuelles" in site_title
 
     def _get_list_of_articles_from_soup(self, soup: BeautifulSoup) -> list[dict]:
         container = soup.select_one("table.icms-dt")
@@ -81,7 +99,7 @@ class HerisauArticleDirectoryParser(BaseArticleDirectoryParser):
                                 continue
                             title_url = _pick(ent, ["name"])
                             (title, article_url) = _trenne_url_und_text(title_url)
-                            if not title.startswith("Bauplanauflage"):
+                            if not title.startswith("Bauplanauflage") and not title.startswith("Handänderungen"):
                                 published_text = _pick(ent,["datum",])
                                 if article_url:
                                     articles.append({
@@ -98,41 +116,53 @@ class HerisauArticleDirectoryParser(BaseArticleDirectoryParser):
         return articles
 
 
+class SvpArDirectoryParser(BaseArticleDirectoryParser):
+    @classmethod
+    def match(cls, soup: BeautifulSoup) -> bool:
+        return bool(soup.find("ul", class_="uk-list"))
+
+    def _get_list_of_articles_from_soup(self, soup: BeautifulSoup) -> list[dict]:
+        umfassende_liste = soup.find("ul", class_="uk-list")
+        articles: list[dict] = []
+
+        for list_item in umfassende_liste.find_all("li"):
+            a = list_item.find("a")
+            article_url = a["href"]
+            title = a.select("span")[1].get_text(strip=True)
+            published_text = a.select("span")[0].get_text(strip=True)
+
+            articles.append({"title": title, "article_url_to_fetch_from": article_url, "published": published_text})
+
+            print(title)
+            print(published_text)
+            print(article_url)
+
+        return articles
+
 class StubArticleDirectoryParser(BaseArticleDirectoryParser):
     """Stub parser used as a fallback if no specialized parser matches."""
+    @classmethod
+    def match(cls, soup: BeautifulSoup) -> bool:
+        return True
+
     def _get_list_of_articles_from_soup(self, soup: BeautifulSoup) -> list[dict]:
         return []
 
 
 def _select_parser_for_soup(soup: BeautifulSoup) -> BaseArticleDirectoryParser:
     """
-    Wählt die passende Subklasse anhand markanter Struktur:
-    - Falls 'div.news' vorhanden ist: NewsDivArticleDirectoryParser.
-    - Falls i-CMS/Herisau-Struktur erkannt wird: HerisauArticleDirectoryParser.
-    - Sonst Stub.
+    Wählt die passende Subklasse anhand der match()-Methode:
+    - Die erste Parserklasse, deren match() True liefert, wird instanziiert.
+    - Reihenfolge: NewsDivArticleDirectoryParser, HerisauArticleDirectoryParser, StubArticleDirectoryParser.
     """
-    # Erkennung für News-Seiten
-    if soup.select_one("div.news"):
-        return NewsDivArticleDirectoryParser()
-
-    # Erkennung für herisau.ch (i-CMS Datatable)
-    if (soup.select_one("table.icms-dt")
-        or soup.select_one("td.icms-datatable-col-datum")):
-        return HerisauArticleDirectoryParser()
-
-    # Titel-Heuristik als zusätzlicher Fallback
-    title_tag = soup.find("title")
-    site_title = title_tag.get_text(strip=True) if title_tag else ""
-    if "Herisau" in site_title or "Aktuelle" in site_title or "Aktuelles" in site_title:
-        return HerisauArticleDirectoryParser()
-
+    parser_classes = [NewsDivArticleDirectoryParser, HerisauArticleDirectoryParser, SvpArDirectoryParser, StubArticleDirectoryParser]
+    for parser_cls in parser_classes:
+        try:
+            if parser_cls.match(soup):
+                return parser_cls()
+        except Exception:
+            continue
     return StubArticleDirectoryParser()
-
-
-    def parse_article_directory(html: str) -> list[dict]:
-        """ Liefert eine Liste von Artikel-Referenzen aus einer HTML-Seite"""
-        soup = BeautifulSoup(html, 'html.parser')
-        parser = _select_parser_for_soup(soup)
 
 
 
