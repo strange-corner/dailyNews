@@ -47,7 +47,12 @@ def fetch_web_articles(url: str):
 
     for article in articles:
 
-        article_full_url = netloc + article["article_url_to_fetch_from"]
+        # is full URL? or only relative path?
+        if urlparse(article["article_url_to_fetch_from"]).scheme in ("http", "https"):
+            article_full_url = article["article_url_to_fetch_from"]
+        else:
+            article_full_url = netloc + article["article_url_to_fetch_from"]
+        logging.info("Fetching article from " + article_full_url)
         article_content = online_article.copy_online_article(article_full_url)
         article.update(article_content)
         article["quellenArt"] = "Quelle"

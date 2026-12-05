@@ -25,5 +25,6 @@ web = [
     "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/kantonspolizei/medienmitteilungen-der-kantonspolizei/",
     "https://www.herisau.ch/aktuellesinformationen",
     "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/",
-    "https://www.svp-ar.ch/medienmitteilung/"
+    "https://www.svp-ar.ch/medienmitteilung/",
+    "https://www.svp.ch/publikationen/medienmitteilungen/"
 ]
