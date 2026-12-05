@@ -8,6 +8,10 @@ url = "https://www.stadt.sg.ch/home/_jcr_content/NewsPar.RssFeed.qualident__item
 quelle = "Stadt St.Gallen"
 
 [[Feeds.rss]]
+url = "https://www.sg.ch/_jcr_content/NewsPar.RssFeed.qualident__item0.rdf"
+quelle = "Kanton SG"
+
+[[Feeds.rss]]
 url = "https://www.stadt.sg.ch/home/verwaltung-politik/direktionen/soziales-sicherheit/stadtpolizei/_jcr_content/NewsPar.RssFeed.qualident__item0.rdf"
 quelle = "Stadtpolizei St.Gallen"
 
@@ -20,5 +24,6 @@ quelle = "News Service Bund"
 web = [
     "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/kantonspolizei/medienmitteilungen-der-kantonspolizei/",
     "https://www.herisau.ch/aktuellesinformationen",
-    "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/"
+    "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/",
+    "https://www.svp-ar.ch/medienmitteilung/"
 ]
