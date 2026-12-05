@@ -32,6 +32,7 @@ class CategoryMarker(SeqElem):
     def ident(self) -> str:
         return self.name
 
+
 class ColumnBreak(SeqElem):
     """
     Repräsentiert einen Spaltenumbruch-Baustein
@@ -41,7 +42,6 @@ class ColumnBreak(SeqElem):
 
     def ident(self) -> str:
         return "Spaltenumbruch"
-
 
 
 class Universal(SeqElem):
@@ -85,6 +85,15 @@ class PageFlow:
             self.seq.insert(i, elem)
         else:
             self.seq.append(elem)
+
+    def insert_at(self, index: int, elem: SeqElem):
+        """Insert element at given index (before current element at index); appends if index invalid."""
+        if elem in self.seq:
+            self.seq.remove(elem)
+        if index is None or index < 0 or index > len(self.seq):
+            self.seq.append(elem)
+        else:
+            self.seq.insert(index, elem)
 
     def refreshArticles(self, folder: str):
         """ Reloads the articles from the folder and reorders them according to the pageflow.txt file """

@@ -70,12 +70,29 @@ def save_article():
 
 
 def add_category():
-    selected = combobox.get()
-    if selected == "Spaltenumbruch":
-        pageflow.add(ColumnBreak())
+    selected_text = combobox.get()
+    # Baustein erstellen
+    if selected_text == "Spaltenumbruch":
+        elem = ColumnBreak()
     else:
-        pageflow.add(CategoryMarker(selected))
+        elem = CategoryMarker(selected_text)
+
+    # Vor dem ersten ausgewählten Element einfügen; ohne Auswahl ans Ende
+    sel = article_listbox.curselection()
+    insert_index = min(sel) if sel else None
+    if insert_index is not None:
+        pageflow.insert_at(insert_index, elem)
+    else:
+        pageflow.add(elem)
+
+    # UI aktualisieren und Auswahl beibehalten/erweitern
     refresh_article_ui()
+    if insert_index is not None:
+        # Vorherige Auswahl um +1 ab insert_index verschieben und neu eingefügtes Element selektieren
+        article_listbox.selection_clear(0, tk.END)
+        for i in sel:
+            article_listbox.selection_set(i + 1 if i >= insert_index else i)
+        article_listbox.selection_set(insert_index)
 
 
 def felder_loeschen():
