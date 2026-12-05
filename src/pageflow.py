@@ -32,6 +32,17 @@ class CategoryMarker(SeqElem):
     def ident(self) -> str:
         return self.name
 
+class ColumnBreak(SeqElem):
+    """
+    Repräsentiert einen Spaltenumbruch-Baustein
+    """
+    def __eq__(self, other):
+        return self.ident() == other.ident()
+
+    def ident(self) -> str:
+        return "Spaltenumbruch"
+
+
 
 class Universal(SeqElem):
     """
@@ -92,7 +103,10 @@ class PageFlow:
                             logger.info("adding Universal %s", stripline)
                             self.seq.append(Universal(stripline))
                     else:
-                        self.seq.append(CategoryMarker(stripline))
+                        if stripline == "Spaltenumbruch":
+                            self.seq.append(ColumnBreak())
+                        else:
+                            self.seq.append(CategoryMarker(stripline))
         for neue in filenameset:  # falls es neue hat, die noch nicht im pageflow.txt sind
             logger.info("adding %s from file", neue)
             self.seq.append(Article(neue))

@@ -4,7 +4,7 @@ import subprocess
 from datetime import datetime
 from tkinter import messagebox
 
-from pageflow import PageFlow, Article, CategoryMarker, Universal
+from pageflow import PageFlow, Article, CategoryMarker, Universal, ColumnBreak
 
 
 class PdfToday(object):
@@ -59,6 +59,8 @@ class PdfToday(object):
                 ele = elements[i]
                 if type(ele) in (Article, Universal):
                     f.write("\\input{" + ele.filename + "}\n")
+                elif type(ele) == ColumnBreak:
+                    f.write("\\columnbreak\n")
                 elif type(ele) == CategoryMarker:
                     f.write("\\section{" + ele.ident() + "}\n")  # \section* wäre unnumbered section; nicht im TOC
         ausgabe_name = f"Guebsensee_Journal_{self.day_folder}_Nr{self.nr}"

@@ -70,7 +70,11 @@ def save_article():
 
 
 def add_category():
-    pageflow.add(CategoryMarker(combobox.get()))
+    selected = combobox.get()
+    if selected == "Spaltenumbruch":
+        pageflow.add(ColumnBreak())
+    else:
+        pageflow.add(CategoryMarker(selected))
     refresh_article_ui()
 
 
@@ -389,12 +393,12 @@ tk.Button(artf, text="Felder löschen", command=felder_loeschen).pack(pady=5)
 
 l2rFrame = tk.Frame(scrollable_frame)
 l2rFrame.pack()
-rf = tk.LabelFrame(l2rFrame, text="Rubrik", padx=5, pady=5)
+rf = tk.LabelFrame(l2rFrame, text="Bausteine", padx=5, pady=5)
 rf.pack(side="left", padx=10, pady=5)
 combobox = ttk.Combobox(rf)
 combobox.pack(side="left", pady=5)
-combobox["values"] = ["Meldungen", "Meinungen"]
-tk.Button(rf, text="Rubrik einfügen", command=add_category).pack(pady=5)
+combobox["values"] = ["Meldungen", "Meinungen", "Spaltenumbruch"]
+tk.Button(rf, text="Baustein einfügen", command=add_category).pack(pady=5)
 
 # Wetterbereich
 wf = tk.LabelFrame(l2rFrame, text="Wetter (wird automatisch geladen)", padx=5, pady=5)
