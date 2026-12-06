@@ -6,6 +6,9 @@ from datetime import date
 from ftplib import FTP_TLS
 from typing import List, Optional, Tuple
 
+import sys
+sys.path.append("src")
+
 import config
 import article_saveload
 import jotform
@@ -59,6 +62,11 @@ class AppViewModel:
         return self.get_pageflow_identifiers()
 
     def save_article(self, form: ArticleFormData, d: date) -> Tuple[Optional[str], List[str]]:
+        """
+        :param form:
+        :param d: Datum für Ordnername
+        :return: Tuple (error, pageflow_identifiers)
+        """
         title = (form.title or "").strip()
         lead = (form.lead or "").strip()
         content = (form.content or "").strip()
@@ -95,7 +103,9 @@ class AppViewModel:
         replace_image_url_with_download_image(article_dict)
         replace_article_url_with_shortified_url(article_dict)
         save_as_tex_and_json(article_dict, article_filename_root)
-        self.pageflow.add(Article(title_for_fname))
+        article_elem = Article(title_for_fname)
+        if not article_elem in self.pageflow.seq:
+            self.pageflow.add(article_elem)
         # after save clear stored infobox from form
         self.infobox_content = None
         return None, self.get_pageflow_identifiers()

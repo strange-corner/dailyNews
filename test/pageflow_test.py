@@ -24,12 +24,20 @@ class Test(unittest.TestCase):
         self.assertEqual("0", testee.elements()[1].ident())
         self.assertEqual("1", testee.elements()[2].ident())
 
-    def test_when_article_exists_then_overwrite(self):
+    def test_when_article_exists_add_again(self):
         testee = PageFlow()
         testee.add(Article("a_article1"))
         testee.add(Article("a_article2"))
 
         testee.add(Article("a_article1"))
 
-        self.assertEqual(2, len(testee.elements()), "Anzahl bleibt stabil")
+        self.assertEqual(3, len(testee.elements()), "Anzahl bleibt stabil")
         self.assertEqual("a_article1", testee.elements()[0].ident(), "Wird an Ort und Stelle ersetzt")
+
+    def test_Columnbreak_more_than_one_possible(self):
+        testee = PageFlow()
+
+        testee.add(ColumnBreak())
+        testee.add(ColumnBreak())
+
+        self.assertEqual(2, len(testee.elements()), "Mehrere möglich")

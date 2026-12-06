@@ -79,17 +79,10 @@ class PageFlow:
         return self.seq
 
     def add(self, elem: SeqElem):
-        if elem in self.seq:
-            i = self.seq.index(elem)
-            self.seq.remove(elem)
-            self.seq.insert(i, elem)
-        else:
-            self.seq.append(elem)
+        self.insert_at(None, elem)
 
     def insert_at(self, index: int, elem: SeqElem):
         """Insert element at given index (before current element at index); appends if index invalid."""
-        if elem in self.seq:
-            self.seq.remove(elem)
         if index is None or index < 0 or index > len(self.seq):
             self.seq.append(elem)
         else:
