@@ -7,13 +7,14 @@ import myrequests
 from datetime import datetime, timedelta
 import json
 import time
+from typing import Final
 
 url_toc = "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-local-forecasting/items"
 tocfilepath = "toc.json"
 
-# Station nehmen wir St.Gallen, da im Meteoschweiz auch die Daten davon genommen werden, wenn man Herisau eingibt.
-point_id = 56
-point_name = "St. Gallen"  # to be verified in downloaded data
+# Station nehmen wir St. Gallen, da im Meteoschweiz auch die Daten davon genommen werden, wenn man Herisau eingibt.
+POINT_ID: Final[int] = 56
+POINT_NAME: Final[str] = "St. Gallen"  # to be verified in downloaded data TODO
 
 id_map = {
     # daily data
@@ -105,7 +106,7 @@ def get_val_of_date(csvfile: str, date: datetime) -> list:
         datestr = date.strftime("%Y%m%d")
         list_of_values = []
         for row in reader:
-            if row['point_id'] == str(point_id) and row['Date'].startswith(datestr):
+            if row['point_id'] == str(POINT_ID) and row['Date'].startswith(datestr):
                 list_of_values.append(row[collection_id])  # Wert steht zuletzt im dict
         return list_of_values
 
