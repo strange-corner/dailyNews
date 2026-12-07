@@ -257,9 +257,9 @@ class AppViewModel:
     def on_closing(self, d: date) -> None:
         self.pageflow.save_pageflow(get_existing_folder_from_date(d))
 
-    def gen_sudoku(self, d: date) -> List[str]:
+    def gen_sudoku(self) -> List[str]:
         universal = Universal("u_sudoku.tex")
-        filepath = os.path.join(get_existing_folder_from_date(d), universal.filename)
+        filepath = os.path.join(get_existing_folder_from_date(util.issue_date_time), universal.filename)
         sudoku.generate_and_save_sudoku_tex(filepath, show_solution=False, title="Sudoku")
         self.pageflow.add(universal)
         return self.get_pageflow_identifiers()
