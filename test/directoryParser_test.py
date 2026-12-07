@@ -78,6 +78,6 @@ class DirectoryParserTest(unittest.TestCase):
         # self.downloadTestData("https://www.herisau.ch/aktuellesinformationen")
         # self.downloadTestData("https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/", "ar_kant_verwaltung.html")
         # self.downloadTestData("https://www.svp-ar.ch/medienmitteilung/", "svp_ar_ch.html")
-        self.downloadTestData("https://www.svp.ch/publikationen/medienmitteilungen/", "test/testdata/svp_ch.html")
+        # self.downloadTestData("https://www.svp.ch/publikationen/medienmitteilungen/", "test/testdata/svp_ch.html")
         pass
 
