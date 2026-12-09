@@ -40,7 +40,11 @@ def fetch_feed_articles(feed: dict[str, str]) -> list[dict]:
 def fetch_web_articles(url: str):
     htmltext = myrequests.get(url).text
     articles = parse_article_directory(htmltext)
-    articles = filter_articles_published_after(articles, getSinceDate())
+    n_articles = len(articles)
+    sinceDate = getSinceDate()
+    articles = filter_articles_published_after(articles, sinceDate)
+    n_articles_filtered = len(articles)
+    logging.info(f"Selected {n_articles_filtered} article(s) since {sinceDate} out of {n_articles}")
 
     parsed_uri = urlparse(url)
     netloc = '{uri.scheme}://{uri.netloc}'.format(uri=parsed_uri)
@@ -76,7 +80,6 @@ def create_articles_from_mail():
     for email in emails:
         article = parse_email_to_article(email)
         if not article.zumAussortieren():
-            # articles = filter_articles_published_after(articles, datetime.now() - timedelta(days=2))
             save_article(article.to_dict())
 
     # Alte Mails löschen
@@ -85,10 +88,13 @@ def create_articles_from_mail():
 
 
 def getSinceDate() -> datetime:
+    """
+    Gibt das datetime (0 Uhr) zurück, ab dem Artikel selektiert werden sollen
+    """
     now = datetime.now()
     days_back = 1 if now.weekday() == 6 else 2
     since = now - timedelta(days=days_back)
-    return since
+    return since.replace(hour=0, minute=0, second=0, microsecond=0)
 
 
 def save_article(article: dict[str, str]):

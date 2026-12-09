@@ -17,6 +17,7 @@ class BaseArticleDirectoryParser(ABC):
         raise NotImplementedError
 
     def parse(self, soup: BeautifulSoup) -> list[dict]:
+        logging.info("Parsing " + self.__class__.__name__)
         return self._get_list_of_articles_from_soup(soup)
 
 
@@ -48,9 +49,6 @@ class NewsDivArticleDirectoryParser(BaseArticleDirectoryParser):
             published_text = published_time.get_text(strip=True) if published_time is not None else ""
 
             articles.append({"title": title, "article_url_to_fetch_from": article_url, "published": published_text})
-
-            print(title)
-            print(article_url)
 
         return articles
 
@@ -132,10 +130,6 @@ class SvpArDirectoryParser(BaseArticleDirectoryParser):
             published_text = a.select("span")[0].get_text(strip=True)
 
             articles.append({"title": title, "article_url_to_fetch_from": article_url, "published": published_text})
-
-            print(title)
-            print(published_text)
-            print(article_url)
 
         return articles
 
