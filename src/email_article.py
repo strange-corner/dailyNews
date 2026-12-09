@@ -33,10 +33,16 @@ class Article:
         return asdict(self)
 
     def zumAussortieren(self):
-        return any(x in self.title for x in [
+        if any(x in self.title for x in [
             "Einladung zur Medienorientierung",
             "Medieneinladung",
-        ])
+        ]):
+            return True
+        if any(x in self.quelle for x in [
+            "SVP Schweiz",  # wird von Webseite geparst
+        ]):
+            return True
+        return False
 
 
 # Global, in-memory registry of sender-specific section rules.
