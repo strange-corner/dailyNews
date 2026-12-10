@@ -48,6 +48,7 @@ class ArticleTest(unittest.TestCase):
             self.assertTrue(self.isValidFilename(article_codec.articleFileStemFromTitle(name)))
         testName("Motion \"Schule")
         testName("\u0080Autofahrer")
+        testName("«Keine Stimme")
 
     def test_encode(self):
         mock = WriterMock()

@@ -86,7 +86,7 @@ class AppViewModel:
             error = "Link zum Weiterlesen fehlt"
 
         folder = get_existing_folder_from_date(d)
-        article_filename_root = os.path.join(folder, file_stem + ".tex")
+        article_filename_root = os.path.join(folder, file_stem)
         article_dict = {
             "title": title,
             "lead": lead,

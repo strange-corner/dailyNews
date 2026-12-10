@@ -76,7 +76,7 @@ def encode(filepath, article: dict, f):
     f.write(content + "\n")
     if article.get('quelle'):
         if 'url' in article and article['url']:
-            qr_path = f"{filepath}_qr.png"
+            qr_path = f"{f.name}_qr.png"
             href_begin = f"\\href{{https://{article['url']}}}{{"
             # QR-Code erzeugen TODO auslagern aus codec
             if not os.getenv("GITHUB_ACTIONS"):
@@ -103,7 +103,7 @@ def encode(filepath, article: dict, f):
 
 
 def articleFileStemFromTitle(titlefull: str) -> str:
-    """ Mangles a file stem (filename without extenstion) from a title"""
+    """ Mangles a file stem (filename without extension) from a title"""
     N_CHARACTERS = 20
     title = titlefull[:(N_CHARACTERS - 1)]
     title = _replace_unwanted_unicode_characters(title)
