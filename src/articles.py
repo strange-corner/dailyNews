@@ -10,7 +10,7 @@ def save_as_tex_and_json(article_dict: dict[str, str | None], path_without_ext: 
     article_saveload.article_save(path_without_ext + ".json", article_dict)
     tex_filepath = path_without_ext + ".tex"
     with open(tex_filepath, "w", encoding="utf-8") as f:
-        article_codec.encode(tex_filepath, article_dict, f)
+        article_codec.encode(article_dict, f)
 
 def replace_image_url_with_download_image(article_dict: dict[str, str]):
     _delete_symbolbilder_from_article(article_dict)

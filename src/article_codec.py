@@ -58,7 +58,7 @@ def _shorten_visible_links(text: str, max_visible_len: int = 20) -> str:
     return "".join(out)
 
 
-def encode(filepath, article: dict, f):
+def encode(article: dict, f):
     for part in article:
         if article[part]:
             article[part] = _encode_special_chars(article[part])
