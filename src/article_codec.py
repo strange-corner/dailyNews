@@ -102,8 +102,10 @@ def encode(filepath, article: dict, f):
         f.write("\\\\\n\n")  # neue Zeile \\ und neue Zeilen im Quellcode \n
 
 
-def articleFilenameFromTitle(titlefull: str) -> str:
-    title = titlefull[:9]
+def articleFileStemFromTitle(titlefull: str) -> str:
+    """ Mangles a file stem (filename without extenstion) from a title"""
+    N_CHARACTERS = 20
+    title = titlefull[:(N_CHARACTERS - 1)]
     title = _replace_unwanted_unicode_characters(title)
     title = title.replace('"', '_')
     title = title.replace('[', '_')
@@ -116,4 +118,4 @@ def articleFilenameFromTitle(titlefull: str) -> str:
     title = title.replace('|', '_')
     title = title.replace('?', '_')
     title = title.replace('*', '_')
-    return f"a_{title.replace(' ', '_')}{len(titlefull)-10}.tex"
+    return f"a_{title.replace(' ', '_')}{len(titlefull)-N_CHARACTERS}"

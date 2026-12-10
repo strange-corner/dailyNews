@@ -16,7 +16,7 @@ import online_article
 import shortify
 import sudoku
 import util
-from article_codec import articleFilenameFromTitle
+from article_codec import articleFileStemFromTitle
 from feed import load_rss
 from pageflow import PageFlow, Article, ColumnBreak, CategoryMarker, Universal
 from pdf_today import PdfToday
@@ -78,15 +78,15 @@ class AppViewModel:
         error = None
         if not title:
             # Generate filename from epoch if title missing; also warn via returned error string
-            title_for_fname = articleFilenameFromTitle(str(int(util.time.time())) if hasattr(util, "time") else "untitled")
+            file_stem = articleFileStemFromTitle(str(int(util.time.time())) if hasattr(util, "time") else "untitled")
         else:
-            title_for_fname = articleFilenameFromTitle(title)
+            file_stem = articleFileStemFromTitle(title)
 
         if quellenArt == QUELLENARTEN["weiterlesen"] and not url:
             error = "Link zum Weiterlesen fehlt"
 
         folder = get_existing_folder_from_date(d)
-        article_filename_root = os.path.join(folder, title_for_fname)
+        article_filename_root = os.path.join(folder, file_stem + ".tex")
         article_dict = {
             "title": title,
             "lead": lead,
@@ -103,7 +103,7 @@ class AppViewModel:
         replace_image_url_with_download_image(article_dict)
         replace_article_url_with_shortified_url(article_dict)
         save_as_tex_and_json(article_dict, article_filename_root)
-        article_elem = Article(title_for_fname)
+        article_elem = Article(file_stem)
         if not article_elem in self.pageflow.seq:
             self.pageflow.add(article_elem)
         # after save clear stored infobox from form

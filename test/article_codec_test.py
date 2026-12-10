@@ -45,7 +45,7 @@ class ArticleTest(unittest.TestCase):
 
     def test_FilnameFromTitle(self):
         def testName(name):
-            self.assertTrue(self.isValidFilename(article_codec.articleFilenameFromTitle(name)))
+            self.assertTrue(self.isValidFilename(article_codec.articleFileStemFromTitle(name)))
         testName("Motion \"Schule")
         testName("\u0080Autofahrer")
 

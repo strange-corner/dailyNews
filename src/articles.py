@@ -6,10 +6,11 @@ import shortify
 from urllib.parse import urlparse
 from util import *
 
-def save_as_tex_and_json(article_dict: dict[str, str | None], article_filename: str):
-    article_saveload.article_save(article_filename + ".json", article_dict)
-    with open(article_filename, "w", encoding="utf-8") as f:
-        article_codec.encode(article_filename, article_dict, f)
+def save_as_tex_and_json(article_dict: dict[str, str | None], path_without_ext: str):
+    article_saveload.article_save(path_without_ext + ".json", article_dict)
+    tex_filepath = path_without_ext + ".tex"
+    with open(tex_filepath, "w", encoding="utf-8") as f:
+        article_codec.encode(tex_filepath, article_dict, f)
 
 def replace_image_url_with_download_image(article_dict: dict[str, str]):
     _delete_symbolbilder_from_article(article_dict)
