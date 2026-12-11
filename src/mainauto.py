@@ -98,10 +98,9 @@ def getSinceDate() -> datetime:
 
 
 def save_article(article: dict[str, str]):
-    fname = articleFileStemFromTitle(article["title"])
+    file_stem = articleFileStemFromTitle(article["title"])
     folder = getCreateFolderFromDate()
-    article_filepath = os.path.join(folder, fname)
-    save_as_tex_and_json(article, article_filepath)
+    save_as_tex_and_json(article, folder, file_stem)
 
 
 

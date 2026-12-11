@@ -6,9 +6,10 @@ import shortify
 from urllib.parse import urlparse
 from util import *
 
-def save_as_tex_and_json(article_dict: dict[str, str | None], path_without_ext: str):
-    article_saveload.article_save(path_without_ext + ".json", article_dict)
-    tex_filepath = path_without_ext + ".tex"
+def save_as_tex_and_json(article_dict: dict[str, str | None], folder: str, file_stem: str):
+    json_filepath = os.path.join(folder, file_stem + ".json")
+    article_saveload.article_save(json_filepath, article_dict)
+    tex_filepath = os.path.join(folder, file_stem + ".tex")
     with open(tex_filepath, "w", encoding="utf-8") as f:
         article_codec.encode(article_dict, f)
 

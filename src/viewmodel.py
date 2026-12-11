@@ -86,7 +86,6 @@ class AppViewModel:
             error = "Link zum Weiterlesen fehlt"
 
         folder = get_existing_folder_from_date(d)
-        article_filename_root = os.path.join(folder, file_stem)
         article_dict = {
             "title": title,
             "lead": lead,
@@ -102,7 +101,7 @@ class AppViewModel:
 
         replace_image_url_with_download_image(article_dict)
         replace_article_url_with_shortified_url(article_dict)
-        save_as_tex_and_json(article_dict, article_filename_root)
+        save_as_tex_and_json(article_dict, folder, file_stem)
         article_elem = Article(file_stem)
         if not article_elem in self.pageflow.seq:
             self.pageflow.add(article_elem)
