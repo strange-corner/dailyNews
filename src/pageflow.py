@@ -11,14 +11,14 @@ class SeqElem:
         """ Representation in the page flow UI"""
         raise NotImplementedError
 
+    def __eq__(self, other):
+        return self.ident() == other.ident() and type(self) is type(other)
+
 
 class Article(SeqElem):
 
     def __init__(self, filename):
         self.filename = filename
-
-    def __eq__(self, other):
-        return self.ident() == other.ident()
 
     def ident(self) -> str:
         return self.filename.replace(".tex", "")

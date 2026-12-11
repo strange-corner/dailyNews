@@ -46,3 +46,9 @@ class Test(unittest.TestCase):
         testee = Article("article.tex")
 
         self.assertEqual("article", testee.ident())
+
+    def test_ident_notsameas_filename(self):
+        testee1 = Article("article.tex")
+        testee2 = CategoryMarker("article")
+
+        self.assertNotEqual(testee1, testee2)
