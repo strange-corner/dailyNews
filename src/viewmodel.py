@@ -239,8 +239,8 @@ class AppViewModel:
     def insert_infobox_content(self, content: Optional[str]) -> None:
         self.infobox_content = content
 
-    def populate_form_by_filename(self, article_filename: str, d: date) -> ArticleFormData:
-        article_path = os.path.join(get_existing_folder_from_date(d), article_filename)
+    def populate_form_by_filename(self, article_ident: str, d: date) -> ArticleFormData:
+        article_path = os.path.join(get_existing_folder_from_date(d), article_ident)
         article_dict = article_saveload.article_load(f"{article_path}.json")
         return ArticleFormData(
             title=article_dict.get("title", ""),

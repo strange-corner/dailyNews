@@ -319,9 +319,10 @@ class AppView:
             # find element type by filename only for Article elements: viewmodel returns populated form if possible
             # we optimistically try to load by filename (works because identifiers for Article is filename)
             try:
-                data = self.vm.populate_form_by_filename(self.vm.pageflow.elements()[selection].filename, self.date_entry.get_date())
+                data = self.vm.populate_form_by_filename(self.vm.pageflow.elements()[selection].ident(), self.date_entry.get_date())
                 self.populate_form(data)
-            except Exception:
+            except Exception as e:
+                logging.error(e.message)
                 pass
         self.previous_selection = selected_items
 

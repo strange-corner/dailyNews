@@ -21,7 +21,7 @@ class Article(SeqElem):
         return self.ident() == other.ident()
 
     def ident(self) -> str:
-        return self.filename
+        return self.filename.replace(".tex", "")
 
 
 class CategoryMarker(SeqElem):
@@ -98,9 +98,9 @@ class PageFlow:
                 for stripline in (line.strip() for line in f):
                     if stripline in filenameset:
                         filenameset.remove(stripline)
-                        if stripline.endswith(".tex") and stripline.startswith("a_"):
+                        if stripline.startswith("a_"):
                             logger.info("adding Article %s", stripline)
-                            self.seq.append(Article(stripline))
+                            self.seq.append(Article(stripline + ".tex"))
                         else:
                             logger.info("adding Universal %s", stripline)
                             self.seq.append(Universal(stripline))
