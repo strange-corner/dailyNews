@@ -59,6 +59,7 @@ class WriterMock:
 
     def __init__(self):
         self.output = ""
+        self.name = "mock"
 
     def write(self, text):
         self.output += (text)
