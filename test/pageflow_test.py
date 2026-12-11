@@ -41,3 +41,8 @@ class Test(unittest.TestCase):
         testee.add(ColumnBreak())
 
         self.assertEqual(2, len(testee.elements()), "Mehrere möglich")
+
+    def test_ident_filename(self):
+        testee = Article("article.tex")
+
+        self.assertEqual("article", testee.ident())
