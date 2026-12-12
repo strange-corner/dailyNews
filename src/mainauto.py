@@ -91,9 +91,8 @@ def getSinceDate() -> datetime:
     """
     Gibt das datetime (0 Uhr) zurück, ab dem Artikel selektiert werden sollen
     """
-    now = datetime.now()
-    days_back = 1 if now.weekday() == 6 else 2
-    since = now - timedelta(days=days_back)
+    days_back = 1 if issue_date_time.weekday() == 6 else 2
+    since = issue_date_time - timedelta(days=days_back)
     return since.replace(hour=0, minute=0, second=0, microsecond=0)
 
 
