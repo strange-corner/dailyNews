@@ -1,3 +1,5 @@
+# Pageflow holds the sequence of page elements
+# Pageflow can be saved in a Textfile
 import abc
 import os
 import logging
@@ -8,7 +10,7 @@ class SeqElem:
 
     @abc.abstractmethod
     def ident(self) -> str:
-        """ Representation in the page flow UI"""
+        """ Representation in the page flow UI and in pageflow.txt"""
         raise NotImplementedError
 
     def __eq__(self, other):
