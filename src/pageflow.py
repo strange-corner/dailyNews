@@ -60,12 +60,12 @@ class Universal(SeqElem):
         return self.filename
 
 
-def _getListOfTexSeqElemFiles(folder: str) -> set:
+def _getListOfTexSeqElemFileStems(folder: str) -> set:
     filenameset = set()  # set, not list for efficiency, we don't need the order here
     if os.path.isdir(folder):
         for fname in os.listdir(folder):
             if fname.endswith(".tex") and fname[1] == "_":
-                filenameset.add(fname)
+                filenameset.add(fname.replace(".tex", ""))
     return filenameset
 
 
@@ -90,7 +90,7 @@ class PageFlow:
 
     def refreshArticles(self, folder: str):
         """ Reloads the articles from the folder and reorders them according to the pageflow.txt file """
-        filenameset = _getListOfTexSeqElemFiles(folder)
+        filenameset = _getListOfTexSeqElemFileStems(folder)
         self.removeAllArticles()
         fname = f"{folder}/pageflow.txt"
         if os.path.exists(fname):
