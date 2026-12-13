@@ -91,7 +91,7 @@ def getSinceDate() -> datetime:
     """
     Gibt das datetime (0 Uhr) zurück, ab dem Artikel selektiert werden sollen
     """
-    days_back = 1 if issue_date_time.weekday() == 6 else 2
+    days_back = 1 if issue_date_time.weekday() == 0 else 2  # Montagsausgabe nur 1 Tag zurückschauen
     since = issue_date_time - timedelta(days=days_back)
     return since.replace(hour=0, minute=0, second=0, microsecond=0)
 
