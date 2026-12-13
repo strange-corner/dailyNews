@@ -42,11 +42,18 @@ class FeedTest(unittest.TestCase):
         parts = self.summary_from_file(TESTDATA_DIR / "feed_article_Stapo_mit_br_im_Lead.txt", 4)
         self.assertTrue(all(part is not None for part in parts))
 
+    def test_filter_screenreader_only_parts(self):
+        parts = feed._parts_from_feed_summary(self.html_from_file((TESTDATA_DIR / "feed_sg_ch_2612.txt")))
+        for part in parts:
+            self.assertFalse("neues Fenster" in part)
+
+
     def test_all(self):
         """ Einfach mal durchlaufen lassen, und es soll nix crashen"""
         self.summary_from_file(TESTDATA_DIR / "feed_summary_testdata.txt", 72)  # Erfahrungswert
         self.summary_from_file(TESTDATA_DIR / "feed_summary_testdata2.txt", 72)
         self.summary_from_file(TESTDATA_DIR / "feed_a_Kanton_St29.txt", 38)
+        self.summary_from_file(TESTDATA_DIR / "feed_sg_ch_2612.txt", 16)
 
     def test_admin_ch_directory(self):
         with open(TESTDATA_DIR / "feed_summary_admin_ch.txt", "rb") as f:

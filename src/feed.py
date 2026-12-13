@@ -10,8 +10,10 @@ def _parts_from_feed_summary(artikel_html: str):
 
     paragraphs = soup.find_all(["p", "li"])
 
-    if soup.strong:
+    if soup.strong:  # this is usually for sg.ch
         lead = soup.strong.text
+        for tag in soup.select(".sr-only"):  # screen reader texts like "neues Fenster"
+            tag.decompose()
     elif paragraphs:
         lead = paragraphs[0].text
     else:
