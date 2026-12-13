@@ -5,8 +5,7 @@ sys.path.append("src")
 import myrequests
 from pathlib import Path
 import urllib.parse
-if not os.getenv("GITHUB_ACTIONS"):
-    from PIL import Image
+from PIL import Image
 
 def get_default_issue_date_time() -> datetime:
     return datetime.now() + timedelta(hours=12)
