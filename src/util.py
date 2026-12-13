@@ -45,6 +45,8 @@ def shrink_image(folder: str, filename: str)-> str:
     image_path = os.path.join(folder, filename)
     img = Image.open(image_path)
     if img.width > MAXWIDTH:
+        if img.has_transparency_data:  # png with alpha cannot be saved as jpg; convert
+            img = img.convert("RGB")
         scale = MAXWIDTH / img.width
         img = img.resize((MAXWIDTH, int(img.height * scale)))
         new_filename = _get_image_new_filename_with_suitable_ending(filename)
