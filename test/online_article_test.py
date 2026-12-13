@@ -45,6 +45,14 @@ class Test(unittest.TestCase):
         url = "https://www.admin.ch/de/newnsb/hLtItNJ5hKOy"
         self.teiltest(url, online_article.article_from_soup)
 
+    def test_ar_ch(self):
+        url = "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/detail/news/regierungsrat-legt-individuelle-praemienverbilligung-2026-fest-1/"
+        article_dict = self.teiltest(url, online_article.article_from_soup)
+        content = article_dict["content"]
+        #souproot.find("div", class_="news-text-wrap").get_text(separator="\n\n", strip=True) bewirkte zu viele \n, da <a> als eigenes Child gilt
+        self.assertTrue("www.sovar.ch" in content)
+        self.assertFalse("\n\nwww.sovar.ch\n\n" in content)
+
     # def test_Herisau_ch(self):
     #     url = "https://www.herisau.ch/aktuellesinformationen/3042187"
     #     url = "https://www.herisau.ch/aktuellesinformationen/3033478"
