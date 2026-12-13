@@ -21,7 +21,7 @@ def replace_image_url_with_download_image(article_dict: dict[str, str]):
             image_filename = download_image(url_or_file)
         else:
             image_filename = url_or_file
-        image_filename = shrink_image(image_filename)
+        image_filename = shrink_image(getCreateFolderFromDate(), image_filename)
         article_dict['image'] = image_filename
 
 def replace_article_url_with_shortified_url(article_dict: dict[str, str]):

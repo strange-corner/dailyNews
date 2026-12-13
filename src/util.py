@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta
 import os
+import sys
+sys.path.append("src")
 import myrequests
 from pathlib import Path
 import urllib.parse
@@ -34,15 +36,20 @@ def download_image(url):
     return image_filename_unquoted
 
 
-def shrink_image(filename: str)-> str:
+def shrink_image(folder: str, filename: str)-> str:
+    """
+    :param folder: Directory where the image is located
+    :param filename: image to shrink
+    :return: filename of shrinked image
+    """
     MAXWIDTH = 500
-    image_path = os.path.join(getCreateFolderFromDate(), filename)
+    image_path = os.path.join(folder, filename)
     img = Image.open(image_path)
     if img.width > MAXWIDTH:
         scale = MAXWIDTH / img.width
         img = img.resize((MAXWIDTH, int(img.height * scale)))
         new_filename = _get_image_new_filename_with_suitable_ending(filename)
-        img.save(os.path.join(getCreateFolderFromDate(), new_filename))
+        img.save(os.path.join(folder, new_filename))
         return new_filename
     return filename
 
@@ -51,7 +58,7 @@ def _get_image_new_filename_with_suitable_ending(filename: str) -> str:
     extension = filename_parts[-1]
     if len(extension) < 3 or len(extension) > 4:
         # bei speziellen Filenamen, z.B. von herisau.ch, wird einfach eine Endung angehängt
-        return filename + ".png"
+        return filename + ".jpg"
     else:
-        return "".join(filename_parts[:-1]) + "k." + extension
+        return "".join(filename_parts[:-1]) + "k." + "jpg"
 
