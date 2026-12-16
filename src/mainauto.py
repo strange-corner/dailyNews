@@ -37,7 +37,8 @@ def fetch_feed_articles(feed: dict[str, str]) -> list[dict]:
         print(article)
 
 
-def fetch_web_articles(url: str):
+def fetch_web_articles(webfeed: dict[str, str]):
+    url = webfeed["url"]
     htmltext = myrequests.get(url).text
     articles = parse_article_directory(htmltext)
     n_articles = len(articles)

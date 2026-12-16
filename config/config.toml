@@ -20,11 +20,22 @@ url = "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1"
 quelle = "News Service Bund"
 
 
-[Feeds]
-web = [
-    "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/kantonspolizei/medienmitteilungen-der-kantonspolizei/",
-    "https://www.herisau.ch/aktuellesinformationen",
-    "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/",
-    "https://www.svp-ar.ch/medienmitteilung/",
-    "https://www.svp.ch/publikationen/medienmitteilungen/"
-]
+[[Feeds.web]]
+url = "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/kantonspolizei/medienmitteilungen-der-kantonspolizei/"
+quelle = ""
+
+[[Feeds.web]]
+url = "https://www.herisau.ch/aktuellesinformationen"
+quelle = ""
+
+[[Feeds.web]]
+url = "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/"
+quelle = ""
+
+[[Feeds.web]]
+url = "https://www.svp-ar.ch/medienmitteilung/"
+quelle = ""
+
+[[Feeds.web]]
+url = "https://www.svp.ch/publikationen/medienmitteilungen/"
+quelle = ""
