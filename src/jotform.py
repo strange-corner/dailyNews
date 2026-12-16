@@ -1,6 +1,6 @@
 import json
 from datetime import datetime, timedelta, date
-import requests
+import myrequests
 import os
 if not os.getenv("GITHUB_ACTIONS"):
     import config
@@ -151,7 +151,7 @@ def get_eventDict_after_day(day: date, events) -> list[dict]:
 
 def _download_submissions() -> bytes:
     submissions_request = f"https://api.jotform.com/form/{config.jotform_formId}/submissions?apikey={config.jotform_apikey}"
-    return requests.get(submissions_request).content
+    return myrequests.get(submissions_request).content
 
 
 def download_and_save_agenda_as_article(datum: date) -> str:
