@@ -34,6 +34,7 @@ def _delete_symbolbilder_from_article(article_dict: dict[str, str]):
     patterns_lowercase = [
         "symbolbild",
         "_symb_",
+        "_symbol_",
         "csm_patrouillenwagen_mit_blaulicht"
     ]
     if "image" in article_dict and article_dict['image']:
