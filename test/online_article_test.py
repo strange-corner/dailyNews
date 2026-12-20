@@ -61,10 +61,13 @@ class Test(unittest.TestCase):
     # def test_sg_ch(self):
     #     url = "https://www.sg.ch/news/sgch_allgemein/2026/03/ein-modernes-volksschulgesetz-fuer-st-gallen-.html"
     #     self.teiltest(url, online_article.article_from_soup)
-    #
-    # def test_svp_ch(self):
-    #     url = "https://www.svp.ch/aktuell/publikationen/medienmitteilungen/zuwanderung-ausser-rand-und-band-und-wir-sollen-dafuer-auch-noch-bezahlen-jetzt-zuwanderung-bremsen"
-    #     self.teiltest(url, online_article.article_from_soup)
+
+    def test_svp_ch(self):
+        url = "https://www.svp.ch/aktuell/publikationen/medienmitteilungen/zuwanderung-ausser-rand-und-band-und-wir-sollen-dafuer-auch-noch-bezahlen-jetzt-zuwanderung-bremsen"
+        article_dict = self.teiltest(url, online_article.article_from_soup)
+        content = article_dict["content"]
+        self.assertTrue("000 Arbeitslose} in der" in content)
+        self.assertFalse("000 Arbeitslose}\n\n in der" in content, "keine unnötigen Absatzwechsel")
 
     # def test_kapo_ar(self):
     #     url = "https://ar.ch/verwaltung/departement-inneres-und-sicherheit/kantonspolizei/medienmitteilungen-der-kantonspolizei/detail/news/juengstes-teammitglied-der-kapo-ar/"

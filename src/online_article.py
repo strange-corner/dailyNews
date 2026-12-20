@@ -91,12 +91,15 @@ def convert_node(node) -> str:
         # Fett
         if name in ["b", "strong"]:
             content = "".join(convert_node(c) for c in node.children)
-            return r"\textbf{" + content + "}\n\n"
+            return r"\textbf{" + content + "}"
 
         # Absatz
-        elif name in ["p", "br"]:  # auf svp.ch gibt es die seltsamben <br> Tags
+        elif name in ["p"]:
             content = "".join(convert_node(c) for c in node.children)
             return content + "\n\n"
+
+        elif name == "br":  # auf svp.ch gibt es die seltsamben <br> Tags
+            return "\\newline"
 
         # Unordered list
         elif name == "ul":
