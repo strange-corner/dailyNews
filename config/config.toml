@@ -19,7 +19,7 @@ quelle = "Stadtpolizei St.Gallen"
 url = "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1"
 quelle = "News Service Bund"
 # Keep titles matching any regex. Omit or leave empty to keep all titles.
-match = ['Öffentliche Warnung', 'Brandgefahr', '(?s)^(?=.*ruft)(?=.*zurück)']
+match = ['Öffentliche Warnung', 'Brandgefahr', '(?s)^(?=.*ruft.*zurück)']
 
 
 [[Feeds.web]]
