@@ -23,11 +23,11 @@ def parseConfig(toml_file) -> dict[str, Any]:
         config = tomllib.load(f)
     return config
 
-def fetch_feed_articles(feed: dict[str, str]) -> list[dict]:
+def fetch_feed_articles(feed: RssFeed) -> list[dict]:
     articles = load_rss(feed)
     articles = filter_articles_published_after(articles, getSinceDate())
     if feed["url"].startswith("https://www.newsd.admin.ch"):
-        articles = select_articles_admin_ch(articles)
+        articles = select_articles_admin_ch(articles, feed.get("match"))
         for article in articles:
             article.update(online_article.copy_online_article(article["article_url_to_fetch_from"]))
     for article in articles:

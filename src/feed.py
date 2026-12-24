@@ -1,3 +1,4 @@
+from typing import NotRequired, TypedDict
 import feedparser
 from bs4 import BeautifulSoup
 import logging
@@ -33,7 +34,18 @@ def _parts_from_feed_summary(artikel_html: str):
     return  lead, content, imgsrc
 
 
-def load_rss(feed_src: dict[str, str]) -> list[dict]:
+class RssFeed(TypedDict):
+    """
+    Represents an RSS feed
+    quelle: Quelle, that will be attributed at the end of an article
+    match: Only articles that matches one of those in the title, are selected
+    """
+    url: str
+    quelle: str
+    match: NotRequired[list[str]]
+
+
+def load_rss(feed_src: RssFeed) -> list[dict]:
     """
     :return: List of article dictionaries
     """
@@ -45,7 +57,7 @@ def load_rss(feed_src: dict[str, str]) -> list[dict]:
 
 
 def articles_from_feed_entries(feed,
-                               feed_src: dict[str, str]) -> list:
+                               feed_src: RssFeed) -> list:
     articles = []
     for entry in feed.entries:
         for key in entry:

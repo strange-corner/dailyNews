@@ -1,3 +1,4 @@
+import re
 import sys
 sys.path.append("src")
 import article_saveload
@@ -69,13 +70,12 @@ def filter_articles_published_after(articles: list[dict], min_published_date: da
     ]
 
 
-def select_articles_admin_ch(article_list):
+def select_articles_admin_ch(article_list, match: list[str] | None = None):
+    if not match:
+        return article_list
+    patterns = [re.compile(pattern) for pattern in match]
     return [
         article
         for article in article_list
-        if (
-                "Öffentliche Warnung" in article["title"]
-                or "Brandgefahr" in article["title"]
-                or "ruft" in article["title"] and "zurück" in article["title"]
-        )
+        if any(pattern.search(article["title"]) for pattern in patterns)
     ]

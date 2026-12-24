@@ -1,4 +1,5 @@
 import datetime
+import tomllib
 import unittest
 import sys
 
@@ -63,9 +64,16 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(499, len(articles_dict))
         filtered_articles = articles.filter_articles_published_after(articles_dict, datetime.datetime(2026, 11, 1))
         self.assertEqual(121, len(filtered_articles))
-        selected_articles = articles.select_articles_admin_ch(filtered_articles)
+        match = ['Öffentliche Warnung', 'Brandgefahr', '(?s)^(?=.*ruft)(?=.*zurück)']
+        selected_articles = articles.select_articles_admin_ch(filtered_articles, match)
         self.assertEqual(3, len(selected_articles))
         print(filtered_articles[0]["article_url_to_fetch_from"])
+
+    def test_optional_title_patterns(self):
+        items = [{"title": "Brandgefahr"}, {"title": "Update 42"}]
+        self.assertEqual(items, articles.select_articles_admin_ch(items), "no match list should deliver all articles")
+        self.assertEqual(items, articles.select_articles_admin_ch(items, []))
+        self.assertEqual(items[1:], articles.select_articles_admin_ch(items, ["Notice", r"\d+$"]))
 
 
 if __name__ == '__main__':
