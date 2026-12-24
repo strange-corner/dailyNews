@@ -76,5 +76,6 @@ def select_articles_admin_ch(article_list):
         if (
                 "Öffentliche Warnung" in article["title"]
                 or "Brandgefahr" in article["title"]
+                or "ruft" in article["title"] and "zurück" in article["title"]
         )
     ]
