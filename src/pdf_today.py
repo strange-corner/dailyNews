@@ -4,6 +4,7 @@ import subprocess
 from datetime import datetime
 from tkinter import messagebox
 
+from astro import astro_tex
 from pageflow import PageFlow, Article, CategoryMarker, Universal, ColumnBreak
 
 
@@ -53,6 +54,7 @@ class PdfToday(object):
             # Wetter
             if os.path.isfile(os.path.join(self.day_folder, "wetter.tex")):
                 f.write("\\input{wetter.tex}\n")
+            f.write(astro_tex(self.datum))
             # Artikel
             elements = pageflow.elements()
             for i in selected_indices:

@@ -4,3 +4,5 @@ feedparser
 tkcalendar
 qrcode
 pillow
+ephem
+tzdata
