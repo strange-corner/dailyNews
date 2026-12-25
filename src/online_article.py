@@ -1,3 +1,5 @@
+import logging
+
 import myrequests
 from bs4 import BeautifulSoup, NavigableString, Tag, ResultSet
 from urllib.parse import urlparse
@@ -201,13 +203,13 @@ def article_from_soup_admin_ch(soup):
     article_dict = dict()
     lead_section = soup.find("section", identifier="lead-contentpage")
     article_dict['title'] = lead_section.h1.string.text
+    # Der zweite Paragraph (nach Titel/Datum) ist typischerweise der Vorspann
     article_dict['lead'] = lead_section.find_all("p")[1].get_text(strip=True)
     content_section = soup.find("section", identifier="section")
     soup = None  # nur noch main_div verwenden
 
     all_p = content_section.find_all(["p", "h2", "div"])
 
-    # Der zweite Paragraph (nach Titel/Datum) ist typischerweise der Vorspann
     article_dict['content'] = ""
     # Erfahrungsgemäss ist das Bild des Artikels, das erste in der lead_section:
     images = lead_section.find_all(["img"])
@@ -227,6 +229,9 @@ def article_from_soup_admin_ch(soup):
         elif p.name == "p":
             article_dict['content'] += p.get_text(strip=True) + "\n\n"
         elif p.name == "div":
+            if p.has_attr("identifier") and p["identifier"] == "manual-download-list":
+                logging.debug("skipping manual download list", p)
+                continue
             # Erfahrungsgemäss gibt es Tabellenähnliche Angaben in verschachtelten div.
             cascaded_div = p.find("div")
             if cascaded_div:
