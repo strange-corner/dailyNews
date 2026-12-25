@@ -22,19 +22,33 @@ def astro_tex(day: date) -> str:
     sun = ephem.Sun()
     sunrise = observer.next_rising(sun).datetime()
     sunset = observer.next_setting(sun).datetime()
-    hours, minutes = divmod(round((sunset - sunrise).total_seconds() / 60), 60)
+    moon = ephem.Moon()
+    moonrise = observer.next_rising(moon).datetime()
+    moonset = observer.next_setting(moon).datetime()
+    total_seconds = round((sunset - sunrise).total_seconds())
+    total_minutes, seconds = divmod(total_seconds, 60)
+    hours, minutes = divmod(total_minutes, 60)
     noon = datetime.combine(day, time(12), ZURICH)
-    illumination = ephem.Moon(noon.astimezone(timezone.utc)).phase
+    stichzeit = noon.astimezone(timezone.utc)
+    ephem_moon = ephem.Moon(stichzeit)
+    illumination = ephem_moon.phase
+    phase = (
+        "zunehmend"
+        if ephem.next_full_moon(stichzeit) < ephem.next_new_moon(stichzeit)
+        else "abnehmend"
+    )
+
 
     def local_time(utc: datetime) -> str:
-        rounded = utc.replace(tzinfo=timezone.utc) + timedelta(seconds=30)
-        return rounded.astimezone(ZURICH).strftime("%H:%M")
+        localtime = utc.replace(tzinfo=timezone.utc)
+        return localtime.astimezone(ZURICH).strftime("%H:%M:%S")
 
     return (
         "\\section{Sonne und Mond}\n"
         "\\noindent\\begin{tabular}{@{}l@{}}\n"
-        f"☀ ↑ {local_time(sunrise)}, ↓ {local_time(sunset)} Uhr\\\\\n"
-        f"Tageslänge {hours} Std. {minutes:02d} min\\\\\n"
-        f"Mondphase {illumination:.0f}\\,\\% beleuchtet\n"
+        f"Sonne: ↑ {local_time(sunrise)}, ↓ {local_time(sunset)} Uhr\\\\\n"
+        f"Tageslänge {hours} Std. {minutes:02d} Min. {seconds:02d} Sek.\\\\\n"
+        f"Mond: ↑  {local_time(moonrise)}, ↓ {local_time(moonset)} Uhr\\\\\n"
+        f"Mondphase: {illumination:.0f}\\,\\% beleuchtet, {phase}\n"
         "\\end{tabular}\\par\n"
     )
