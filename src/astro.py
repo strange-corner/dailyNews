@@ -49,6 +49,6 @@ def astro_tex(day: date) -> str:
         f"Sonne: ↑ {local_time(sunrise)}, ↓ {local_time(sunset)} Uhr\\\\\n"
         f"Tageslänge {hours} Std. {minutes:02d} Min. {seconds:02d} Sek.\\\\\n"
         f"Mond: ↑  {local_time(moonrise)}, ↓ {local_time(moonset)} Uhr\\\\\n"
-        f"Mondphase: {illumination:.0f}\\,\\% beleuchtet, {phase}\n"
+        f"Mondphase (12 Uhr): {illumination:.0f}\\,\\% {phase}\n"
         "\\end{tabular}\\par\n"
     )
