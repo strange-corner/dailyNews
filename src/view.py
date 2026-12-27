@@ -9,7 +9,7 @@ from tkcalendar import DateEntry
 
 import ui_stuff
 from viewmodel import AppViewModel, ArticleFormData
-
+import viewmodel
 
 class AppView:
     def __init__(self, vm: AppViewModel) -> None:
@@ -318,13 +318,9 @@ class AppView:
         if len(new_selection) > 0:
             selection = sorted(new_selection)[0]
             # find element type by filename only for Article elements: viewmodel returns populated form if possible
-            # we optimistically try to load by filename (works because identifiers for Article is filename)
-            try:
-                data = self.vm.article_dict_by_ident(self.vm.pageflow.elements()[selection].ident())
-                self.populate_form(data)
-            except Exception as e:
-                logging.error(e.message)
-                pass
+            # we load by filename (works because identifiers for Article is filename)
+            data = viewmodel.article_dict_by_ident(self.vm.pageflow.elements()[selection].ident())
+            self.populate_form(data)
         self.previous_selection = selected_items
 
     def on_delete_selected(self, event=None):

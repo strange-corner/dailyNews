@@ -43,6 +43,22 @@ def get_existing_folder_from_date(d: date) -> str:
     return util.getCreateFolderFromDate(d)
 
 
+def article_dict_by_ident(article_ident: str) -> ArticleFormData:
+    result = ArticleFormData()
+    if article_ident.startswith("a_"):
+        article_path = os.path.join(get_existing_folder_from_date(util.issue_date_time), article_ident)
+        article_dict = article_saveload.article_load(f"{article_path}.json")
+        result.title=article_dict.get("title", "")
+        result.lead=article_dict.get("lead", "")
+        result.content=article_dict.get("content", "")
+        result.url=article_dict.get("url", "")
+        result.image_url=article_dict.get("image", "")
+        result.quelle=article_dict.get("quelle", "")
+        result.quellenArt=article_dict.get("quellenArt", QUELLENARTEN["quelle"])
+        result.infobox=article_dict.get("infobox")
+    return result
+
+
 class AppViewModel:
     def __init__(self) -> None:
         self.pageflow = PageFlow()
@@ -238,21 +254,6 @@ class AppViewModel:
 
     def insert_infobox_content(self, content: Optional[str]) -> None:
         self.infobox_content = content
-
-    def article_dict_by_ident(self, article_ident: str) -> ArticleFormData:
-        result = ArticleFormData()
-        if article_ident.startswith("a_"):
-            article_path = os.path.join(get_existing_folder_from_date(util.issue_date_time), article_ident)
-            article_dict = article_saveload.article_load(f"{article_path}.json")
-            result.title=article_dict.get("title", "")
-            result.lead=article_dict.get("lead", "")
-            result.content=article_dict.get("content", "")
-            result.url=article_dict.get("url", "")
-            result.image_url=article_dict.get("image", "")
-            result.quelle=article_dict.get("quelle", "")
-            result.quellenArt=article_dict.get("quellenArt", QUELLENARTEN["quelle"])
-            result.infobox=article_dict.get("infobox")
-        return result
 
     def save_current_pageflow(self) -> None:
         self.pageflow.save_pageflow(get_existing_folder_from_date(util.issue_date_time))
