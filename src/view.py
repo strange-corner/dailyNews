@@ -320,7 +320,7 @@ class AppView:
             # find element type by filename only for Article elements: viewmodel returns populated form if possible
             # we optimistically try to load by filename (works because identifiers for Article is filename)
             try:
-                data = self.vm.populate_form_by_filename(self.vm.pageflow.elements()[selection].ident(), self.date_entry.get_date())
+                data = self.vm.article_dict_by_ident(self.vm.pageflow.elements()[selection].ident())
                 self.populate_form(data)
             except Exception as e:
                 logging.error(e.message)

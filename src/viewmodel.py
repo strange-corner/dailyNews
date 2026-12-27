@@ -239,19 +239,20 @@ class AppViewModel:
     def insert_infobox_content(self, content: Optional[str]) -> None:
         self.infobox_content = content
 
-    def populate_form_by_filename(self, article_ident: str, d: date) -> ArticleFormData:
-        article_path = os.path.join(get_existing_folder_from_date(d), article_ident)
-        article_dict = article_saveload.article_load(f"{article_path}.json")
-        return ArticleFormData(
-            title=article_dict.get("title", ""),
-            lead=article_dict.get("lead", ""),
-            content=article_dict.get("content", ""),
-            url=article_dict.get("url", ""),
-            image_url=article_dict.get("image", ""),
-            quelle=article_dict.get("quelle", ""),
-            quellenArt=article_dict.get("quellenArt", QUELLENARTEN["quelle"]),
-            infobox=article_dict.get("infobox"),
-        )
+    def article_dict_by_ident(self, article_ident: str) -> ArticleFormData:
+        result = ArticleFormData()
+        if article_ident.startswith("a_"):
+            article_path = os.path.join(get_existing_folder_from_date(util.issue_date_time), article_ident)
+            article_dict = article_saveload.article_load(f"{article_path}.json")
+            result.title=article_dict.get("title", "")
+            result.lead=article_dict.get("lead", "")
+            result.content=article_dict.get("content", "")
+            result.url=article_dict.get("url", "")
+            result.image_url=article_dict.get("image", "")
+            result.quelle=article_dict.get("quelle", "")
+            result.quellenArt=article_dict.get("quellenArt", QUELLENARTEN["quelle"])
+            result.infobox=article_dict.get("infobox")
+        return result
 
     def save_current_pageflow(self) -> None:
         self.pageflow.save_pageflow(get_existing_folder_from_date(util.issue_date_time))
