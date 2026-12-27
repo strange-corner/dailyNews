@@ -4,10 +4,8 @@ from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import ephem
-from ephem import next_full_moon
 
 ZURICH = ZoneInfo("Europe/Zurich")
-
 
 def astro_tex(day: date) -> str:
     """Drei Zeilen mit Schweizer Ortszeiten und Mondbeleuchtung am Mittag."""
@@ -30,8 +28,15 @@ def astro_tex(day: date) -> str:
     hours, minutes = divmod(total_minutes, 60)
 
     next_full_moon = ephem.next_full_moon(midnight)
-    fullmoontime = next_full_moon.datetime().replace(tzinfo=timezone.utc).astimezone(ZoneInfo("Europe/Zurich"))
-    fullmoonstr = fullmoontime.strftime("%a. %d.%m. %H:%M:%S Uhr")
+    next_new_moon = ephem.next_new_moon(midnight)
+    if next_new_moon < next_full_moon:
+        next_moon_str = "Neumond"
+        next_moon = next_new_moon
+    else:
+        next_moon_str = "Vollmond"
+        next_moon = next_full_moon
+    moontime = next_moon.datetime().replace(tzinfo=timezone.utc).astimezone(ZoneInfo("Europe/Zurich"))
+    nextmoonstr = moontime.strftime(f"{next_moon_str}: %a. %d.%m. %H:%M:%S Uhr")
 
     noon = datetime.combine(day, time(12), ZURICH)
     stichzeit = noon.astimezone(timezone.utc)
@@ -56,7 +61,7 @@ def astro_tex(day: date) -> str:
         f"Tageslänge: {hours} Std. {minutes:02d} Min. {seconds:02d} Sek.\\\\\n"
         f"Mond: ↑  {local_time(moonrise)}, ↓ {local_time(moonset)} Uhr\\\\\n"
         f"Mondphase (12 Uhr): {illumination:.0f}\\,\\% {phase}\\\\\n"
-        f"Nächster Vollmond: {fullmoonstr}\n"
+        f"{nextmoonstr}"
         "\\end{tabular}\\par\n"
         "}\n"  # small
     )
