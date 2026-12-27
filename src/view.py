@@ -137,7 +137,7 @@ class AppView:
         self.refresh_articles()
 
         self._adapt_window_size()
-        self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
+        self.root.protocol("WM_DELETE_WINDOW", self._on_closing)
 
     # UI helpers
     def _is_descendant(self, w, ancestor) -> bool:
@@ -213,6 +213,7 @@ class AppView:
 
     # Event handlers
     def on_date_selected(self):
+        self.vm.save_current_pageflow()
         d = self.date_entry.get_date()
         self.vm.set_issue_date(d)
         self.refresh_articles()
@@ -350,8 +351,8 @@ class AppView:
     def insert_infobox_into_article(self, content):
         self.vm.insert_infobox_content(content)
 
-    def on_closing(self):
-        self.vm.on_closing(self.date_entry.get_date())
+    def _on_closing(self):
+        self.vm.save_current_pageflow()
         self.root.destroy()
 
     def run(self):

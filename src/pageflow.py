@@ -93,7 +93,7 @@ class PageFlow:
     def refreshArticles(self, folder: str):
         """ Reloads the articles from the folder and reorders them according to the pageflow.txt file """
         filenameset = _getListOfTexSeqElemFileStems(folder)
-        self.removeAllArticles()
+        self.seq = []
         fname = f"{folder}/pageflow.txt"
         if os.path.exists(fname):
             with open(fname, "r", encoding="utf-8") as f:
@@ -114,9 +114,6 @@ class PageFlow:
         for neue in filenameset:  # falls es neue hat, die noch nicht im pageflow.txt sind
             logger.info("adding %s from file", neue)
             self.seq.append(Article(neue))
-
-    def removeAllArticles(self):
-        self.seq = [ele for ele in self.seq if type(ele) != Article]
 
     def removeArticle(self, index: int):
         self.seq = self.seq[:index] + self.seq[index+1:]

@@ -253,8 +253,8 @@ class AppViewModel:
             infobox=article_dict.get("infobox"),
         )
 
-    def on_closing(self, d: date) -> None:
-        self.pageflow.save_pageflow(get_existing_folder_from_date(d))
+    def save_current_pageflow(self) -> None:
+        self.pageflow.save_pageflow(get_existing_folder_from_date(util.issue_date_time))
 
     def gen_sudoku(self) -> List[str]:
         universal = Universal("u_sudoku.tex")
