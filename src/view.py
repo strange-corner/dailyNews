@@ -104,7 +104,7 @@ class AppView:
         af.pack(side="left", padx=10, pady=5)
         tk.Button(af, text="Agenda erstellen", command=self.on_save_agenda_block).pack()
 
-        btn_sudoku = tk.Button(l2rFrame, text="Sudoku generieren", command=self.vm.gen_sudoku)
+        btn_sudoku = tk.Button(l2rFrame, text="Sudoku generieren", command=self.on_gen_sudoku)
         btn_sudoku.pack(pady=5)
 
         # Selection and ordering
@@ -182,6 +182,9 @@ class AppView:
     # Data sync
     def refresh_articles(self):
         idents = self.vm.refresh_articles(self.date_entry.get_date())
+        self._update_article_listbox(idents)
+
+    def _update_article_listbox(self, idents):
         self.article_listbox.delete(0, tk.END)
         for ident in idents:
             self.article_listbox.insert(tk.END, ident)
@@ -239,9 +242,7 @@ class AppView:
         if error:
             messagebox.showerror("Fehler", error)
             return
-        self.article_listbox.delete(0, tk.END)
-        for ident in idents:
-            self.article_listbox.insert(tk.END, ident)
+        self._update_article_listbox(idents)
         self.clear_fields()
         self.previous_selection = set()
 
@@ -250,9 +251,7 @@ class AppView:
         sel = self.article_listbox.curselection()
         insert_index = min(sel) if sel else None
         idents, new_sel = self.vm.add_category(selected_text, insert_index, sel)
-        self.article_listbox.delete(0, tk.END)
-        for ident in idents:
-            self.article_listbox.insert(tk.END, ident)
+        self._update_article_listbox(idents)
         if new_sel:
             self.article_listbox.selection_clear(0, tk.END)
             for i in new_sel:
@@ -265,9 +264,10 @@ class AppView:
     def on_save_agenda_block(self):
         fn, idents = self.vm.save_agenda_block(self.date_entry.get_date())
         messagebox.showinfo("Agenda gespeichert.", fn)
-        self.article_listbox.delete(0, tk.END)
-        for ident in idents:
-            self.article_listbox.insert(tk.END, ident)
+        self._update_article_listbox(idents)
+
+    def on_gen_sudoku(self):
+        self._update_article_listbox(self.vm.gen_sudoku())
 
     def on_fetch_crossteaser(self):
         url = self.article_url.get().strip()
@@ -284,18 +284,14 @@ class AppView:
     def on_move_up(self):
         sel = self.article_listbox.curselection()
         idents, new_sel = self.vm.move_up(sel)
-        self.article_listbox.delete(0, tk.END)
-        for ident in idents:
-            self.article_listbox.insert(tk.END, ident)
+        self._update_article_listbox(idents)
         if new_sel:
             self.article_listbox.selection_set(min(new_sel), max(new_sel))
 
     def on_move_down(self):
         sel = self.article_listbox.curselection()
         idents, new_sel = self.vm.move_down(sel)
-        self.article_listbox.delete(0, tk.END)
-        for ident in idents:
-            self.article_listbox.insert(tk.END, ident)
+        self._update_article_listbox(idents)
         if new_sel:
             self.article_listbox.selection_set(min(new_sel), max(new_sel))
 
@@ -329,9 +325,7 @@ class AppView:
     def on_delete_selected(self, event=None):
         sel = self.article_listbox.curselection()
         idents = self.vm.delete_selected(sel)
-        self.article_listbox.delete(0, tk.END)
-        for ident in idents:
-            self.article_listbox.insert(tk.END, ident)
+        self._update_article_listbox(idents)
 
     def on_load_rss_clicked(self):
         lst = self.vm.load_rss(self.rss_url_entry.get())
