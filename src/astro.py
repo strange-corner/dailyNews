@@ -1,5 +1,5 @@
 """Sonne und Mond am Gübsensee für das Ausgabedatum."""
-
+import logging
 from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -49,9 +49,13 @@ def astro_tex(day: date) -> str:
     )
 
 
-    def local_time(utc: datetime) -> str:
-        localtime = utc.replace(tzinfo=timezone.utc)
-        return localtime.astimezone(ZURICH).strftime("%H:%M:%S")
+    def local_time(utc: datetime, *, check_day: bool = False) -> str:
+        local = utc.replace(tzinfo=timezone.utc).astimezone(ZURICH)
+        if check_day and local.date() != midnight.date():
+            logging.info("Zeitpunkt %s ausserhalb des Ausgabedatums %s.", local, day)
+            return r"{--}"
+        return local.strftime("%H:%M:%S")
+
 
     return (
         "\\section{Sonne und Mond}\n"
@@ -59,7 +63,7 @@ def astro_tex(day: date) -> str:
         "\\noindent\\begin{tabular}{@{}l@{}}\n"
         f"Sonne: ↑ {local_time(sunrise)}, ↓ {local_time(sunset)} Uhr\\\\\n"
         f"Tageslänge: {hours} Std. {minutes:02d} Min. {seconds:02d} Sek.\\\\\n"
-        f"Mond: ↑  {local_time(moonrise)}, ↓ {local_time(moonset)} Uhr\\\\\n"
+        f"Mond: ↑  {local_time(moonrise, check_day=True)}, ↓ {local_time(moonset, check_day=True)} Uhr\\\\\n"
         f"Mondphase (12 Uhr): {illumination:.0f}\\,\\% {phase}\\\\\n"
         f"{nextmoonstr}"
         "\\end{tabular}\\par\n"
