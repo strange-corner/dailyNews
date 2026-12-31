@@ -4,6 +4,7 @@ import os
 from dataclasses import dataclass
 from datetime import date
 from ftplib import FTP_TLS
+from pathlib import Path
 from typing import List, Optional, Tuple
 
 import sys
@@ -37,6 +38,7 @@ class ArticleFormData:
     quelle: str = ""
     quellenArt: str = QUELLENARTEN["quelle"]
     infobox: Optional[str] = None
+    source_path: Optional[Path] = None
 
 
 def get_existing_folder_from_date(d: date) -> str:
@@ -48,6 +50,7 @@ def article_dict_by_ident(article_ident: str) -> ArticleFormData:
     if article_ident.startswith("a_"):
         article_path = os.path.join(get_existing_folder_from_date(util.issue_date_time), article_ident)
         article_dict = article_saveload.article_load(f"{article_path}.json")
+        result.source_path = Path(f"{article_path}.json")
         result.title=article_dict.get("title", "")
         result.lead=article_dict.get("lead", "")
         result.content=article_dict.get("content", "")
@@ -62,12 +65,15 @@ def article_dict_by_ident(article_ident: str) -> ArticleFormData:
 class AppViewModel:
     def __init__(self) -> None:
         self.pageflow = PageFlow()
+        self.current_article_path: Optional[Path] = None
         self.infobox_content: Optional[str] = None
         self.pdf_ausgabe: Optional[PdfToday] = None
         self.rss_articles: List[dict] = []
         self.quellenarten = QUELLENARTEN
 
     def set_issue_date(self, d: date) -> None:
+        if d.strftime("%Y%m%d") != util.issue_date_time.strftime("%Y%m%d"):
+            self.current_article_path = None
         util.issue_date_time = d
 
     def get_pageflow_identifiers(self) -> List[str]:
@@ -91,17 +97,18 @@ class AppViewModel:
         quelle = (form.quelle or "").strip()
         quellenArt = form.quellenArt or QUELLENARTEN["quelle"]
 
-        error = None
-        if not title:
+        if quellenArt == QUELLENARTEN["weiterlesen"] and not url:
+            return "Link zum Weiterlesen fehlt", self.get_pageflow_identifiers()
+
+        folder = get_existing_folder_from_date(d)
+        if self.current_article_path and self.current_article_path.parent == Path(folder):
+            file_stem = self.current_article_path.stem
+        elif not title:
             # Generate filename from epoch if title missing; also warn via returned error string
             file_stem = articleFileStemFromTitle(str(int(util.time.time())) if hasattr(util, "time") else "untitled")
         else:
             file_stem = articleFileStemFromTitle(title)
 
-        if quellenArt == QUELLENARTEN["weiterlesen"] and not url:
-            error = "Link zum Weiterlesen fehlt"
-
-        folder = get_existing_folder_from_date(d)
         article_dict = {
             "title": title,
             "lead": lead,
@@ -112,9 +119,6 @@ class AppViewModel:
             "quellenArt": quellenArt,
             "infobox": self.infobox_content,
         }
-        if error:
-            return error, self.get_pageflow_identifiers()
-
         replace_image_url_with_download_image(article_dict)
         replace_article_url_with_shortified_url(article_dict)
         save_as_tex_and_json(article_dict, folder, file_stem)

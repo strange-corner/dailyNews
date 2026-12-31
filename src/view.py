@@ -187,6 +187,7 @@ class AppView:
             self.article_listbox.insert(tk.END, ident)
 
     def clear_fields(self):
+        self.vm.current_article_path = None
         self.article_title.delete(0, "end")
         self.article_lead.delete(1.0, tk.END)
         self.article_content.delete(1.0, tk.END)
@@ -197,6 +198,7 @@ class AppView:
 
     def populate_form(self, data: ArticleFormData):
         self.clear_fields()
+        self.vm.current_article_path = data.source_path
         if data.title:
             self.article_title.insert(0, data.title)
         if data.lead:
@@ -241,6 +243,7 @@ class AppView:
         for ident in idents:
             self.article_listbox.insert(tk.END, ident)
         self.clear_fields()
+        self.previous_selection = set()
 
     def on_add_category(self):
         selected_text = self.combobox_category.get()
