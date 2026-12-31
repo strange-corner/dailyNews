@@ -263,6 +263,9 @@ class AppViewModel:
         self.pageflow.save_pageflow(get_existing_folder_from_date(util.issue_date_time))
 
     def gen_sudoku(self) -> List[str]:
+        """
+        :return: new list of all elements in pageflow
+        """
         universal = Universal("u_sudoku.tex")
         filepath = os.path.join(get_existing_folder_from_date(util.issue_date_time), universal.filename)
         sudoku.generate_and_save_sudoku_tex(filepath, show_solution=False, title="Sudoku")
