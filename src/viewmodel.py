@@ -64,7 +64,7 @@ def article_dict_by_ident(article_ident: str) -> ArticleFormData:
 
 class AppViewModel:
     def __init__(self) -> None:
-        self.pageflow = PageFlow()
+        self.pageflow = PageFlow(get_existing_folder_from_date(util.issue_date_time))
         self.current_article_path: Optional[Path] = None
         self.infobox_content: Optional[str] = None
         self.pdf_ausgabe: Optional[PdfToday] = None
@@ -79,8 +79,8 @@ class AppViewModel:
     def get_pageflow_identifiers(self) -> List[str]:
         return [e.ident() for e in self.pageflow.elements()]
 
-    def refresh_articles(self, d: date) -> List[str]:
-        self.pageflow.refreshArticles(get_existing_folder_from_date(d))
+    def refresh_articles(self) -> List[str]:
+        self.pageflow.refreshArticles()
         return self.get_pageflow_identifiers()
 
     def save_article(self, form: ArticleFormData, d: date) -> Tuple[Optional[str], List[str]]:
@@ -260,7 +260,7 @@ class AppViewModel:
         self.infobox_content = content
 
     def save_current_pageflow(self) -> None:
-        self.pageflow.save_pageflow(get_existing_folder_from_date(util.issue_date_time))
+        self.pageflow.save_pageflow()
 
     def gen_sudoku(self) -> List[str]:
         """

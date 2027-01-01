@@ -74,8 +74,10 @@ def _getListOfTexSeqElemFileStems(folder: str) -> set:
 class PageFlow:
     """ Represents the Sequence of Elements (SeqElems) in the newspaper. SeqElems can be Articles, Category markers, etc."""
 
-    def __init__(self):
+    def __init__(self, workdir: str):
         self.seq = []
+        self.workdir = workdir
+        self.pageflowfile = f"{workdir}/pageflow.txt"
 
     def elements(self) -> list[SeqElem]:
         return self.seq
@@ -90,13 +92,12 @@ class PageFlow:
         else:
             self.seq.insert(index, elem)
 
-    def refreshArticles(self, folder: str):
+    def refreshArticles(self):
         """ Reloads the articles from the folder and reorders them according to the pageflow.txt file """
-        filenameset = _getListOfTexSeqElemFileStems(folder)
+        filenameset = _getListOfTexSeqElemFileStems(self.workdir)
         self.seq = []
-        fname = f"{folder}/pageflow.txt"
-        if os.path.exists(fname):
-            with open(fname, "r", encoding="utf-8") as f:
+        if os.path.exists(self.pageflowfile):
+            with open(self.pageflowfile, "r", encoding="utf-8") as f:
                 for stripline in (line.strip() for line in f):
                     if stripline in filenameset:
                         filenameset.remove(stripline)
@@ -130,9 +131,9 @@ class PageFlow:
             if idx < len(self.seq):
                 self.seq.insert(idx + 1, self.seq.pop(idx))
 
-    def save_pageflow(self, folder):
+    def save_pageflow(self):
         """ saves the order of elements of the pageflow in a file pageflow.txt """
-        with open(f"{folder}/pageflow.txt", "w", encoding="utf-8") as f:
+        with open(self.pageflowfile, "w", encoding="utf-8") as f:
             for elem in self.seq:
                 ident = elem.ident()
                 logger.info("saving %s", ident)

@@ -105,11 +105,13 @@ def save_article(article: dict[str, str]):
 
 
 def generate_initial_pageflow(agenda_filename):
-    pageflow_ = pageflow.PageFlow()
-    pageflow_.add(pageflow.Article(agenda_filename))
-    pageflow_.add(pageflow.CategoryMarker("Meldungen"))
-    pageflow_.save_pageflow(workdir)
-    pageflow_.refreshArticles(workdir)
+    pageflow_ = pageflow.PageFlow(workdir)
+    if not os.path.exists(pageflow_.pageflowfile):
+        pageflow_.add(pageflow.Article(agenda_filename))
+        pageflow_.add(pageflow.CategoryMarker("Meldungen"))
+        pageflow_.save_pageflow()
+    pageflow_.refreshArticles()
+    pageflow_.save_pageflow()
 
 
 if __name__ == "__main__":

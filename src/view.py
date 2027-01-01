@@ -181,7 +181,7 @@ class AppView:
 
     # Data sync
     def refresh_articles(self):
-        idents = self.vm.refresh_articles(self.date_entry.get_date())
+        idents = self.vm.refresh_articles()
         self._update_article_listbox(idents)
 
     def _update_article_listbox(self, idents):

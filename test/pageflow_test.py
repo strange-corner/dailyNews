@@ -5,7 +5,7 @@ from src.pageflow import *
 class Test(unittest.TestCase):
 
     def test1(self):
-        testee = PageFlow()
+        testee = PageFlow(".")
         testee.add(CategoryMarker("0"))
         testee.add(CategoryMarker("1"))
         testee.add(CategoryMarker("2"))
@@ -15,7 +15,7 @@ class Test(unittest.TestCase):
         self.assertEqual("2", testee.elements()[2].ident())
 
     def test2(self):
-        testee = PageFlow()
+        testee = PageFlow(".")
         testee.add(CategoryMarker("0"))
         testee.add(CategoryMarker("1"))
         testee.add(CategoryMarker("2"))
@@ -25,7 +25,7 @@ class Test(unittest.TestCase):
         self.assertEqual("1", testee.elements()[2].ident())
 
     def test_when_article_exists_add_again(self):
-        testee = PageFlow()
+        testee = PageFlow(".")
         testee.add(Article("a_article1"))
         testee.add(Article("a_article2"))
 
@@ -35,7 +35,7 @@ class Test(unittest.TestCase):
         self.assertEqual("a_article1", testee.elements()[0].ident(), "Wird an Ort und Stelle ersetzt")
 
     def test_Columnbreak_more_than_one_possible(self):
-        testee = PageFlow()
+        testee = PageFlow(".")
 
         testee.add(ColumnBreak())
         testee.add(ColumnBreak())
